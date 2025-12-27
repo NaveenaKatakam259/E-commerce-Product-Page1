@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TIMEORA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>TIMEORA</h2>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="login.html" class="active">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</div>
+
+<!-- LOGIN FORM -->
+<div class="form-box">
+  <h2>Login</h2>
+  <input id="email" type="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+  const email = document.getElementById("email").value;
+  const pass = document.getElementById("pass").value;
+
+  if(email && pass){
+    localStorage.setItem("loggedIn", "true");
+    alert("Login successful");
+    location.href = "index.html";
+  } else {
+    alert("Please enter email and password");
+  }
+}
+</script>
+
+</body>
+</html>

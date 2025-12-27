@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - TIMEORA</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Modal Styles for Product Details */
+#product-modal{
+  display:none;
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+#product-modal .modal-content{
+  background:white;
+  padding:20px;
+  max-width:400px;
+  border-radius:6px;
+  text-align:center;
+}
+#product-modal img{
+  width:100%;
+  height:auto;
+  margin-bottom:15px;
+}
+#product-modal .close-btn{
+  margin-top:10px;
+  background:red;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>TIMEORA</h2>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</div>
+
+<h2 class="title">Products</h2>
+
+<!-- PRODUCTS GRID -->
+<div id="products" class="product-grid"></div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="product-modal">
+  <div class="modal-content">
+    <h2 id="modal-name"></h2>
+    <img id="modal-img" alt="Product Image">
+    <p id="modal-price"></p>
+    <button id="modal-add-btn" class="btn">Add to Cart</button>
+    <button onclick="closeModal()" class="btn close-btn">Close</button>
+  </div>
+</div>
+
+<script>
+// Products Data
+const watches = [
+  {id:1,name:"Luxury Steel",price:12999,cat:"luxury",img:"https://th.bing.com/th/id/OIP.LrJuIVa7zDkYB3oZqoQ-UQHaFj?w=255&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+  {id:2,name:"Royal Gold",price:18999,cat:"luxury",img:"https://th.bing.com/th/id/OIP.EgIt9We3db_52AZOOyDLAAHaHa?w=180&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+  {id:3,name:"Fit Smart Pro",price:4999,cat:"smart",img:"https://th.bing.com/th/id/OIP.HSE7sLpXntsJCfvOiX62QwHaHa?w=172&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+  {id:4,name:"Sport Chrono",price:7999,cat:"sports",img:"https://th.bing.com/th/id/OIP.W1oKK0d3vzXxKaMSRsk3mAHaHa?w=163&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"},
+  {id:5,name:"Classic Leather",price:5999,cat:"classic",img:"data:image/webp;base64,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"}
+];
+
+const cat = new URLSearchParams(location.search).get("cat");
+const box = document.getElementById("products");
+
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Render products grid
+watches.filter(w => !cat || w.cat === cat).forEach(w => {
+  box.innerHTML += `
+    <div class="card">
+      <img src="${w.img}" alt="${w.name}" onclick="showDetail(${w.id})">
+      <h3>${w.name}</h3>
+      <p>₹${w.price}</p>
+      <button onclick="addToCart(${w.id})">Add to Cart</button>
+    </div>
+  `;
+});
+
+// Add to Cart function
+function addToCart(id){
+  const product = watches.find(p => p.id === id);
+  if(!product) return;
+
+  let item = cart.find(p => p.id === id);
+  if(item){
+    item.qty += 1;
+  } else {
+    cart.push({...product, qty:1});
+  }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${product.name} added to cart!`);
+}
+
+// Show product details in modal
+function showDetail(id){
+  const product = watches.find(p => p.id === id);
+  if(!product) return;
+
+  document.getElementById("modal-name").innerText = product.name;
+  document.getElementById("modal-img").src = product.img;
+  document.getElementById("modal-price").innerText = "₹" + product.price;
+
+  const btn = document.getElementById("modal-add-btn");
+  btn.onclick = () => addToCart(id);
+
+  document.getElementById("product-modal").style.display = "flex";
+}
+
+// Close modal
+function closeModal(){
+  document.getElementById("product-modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - TIMEORA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>TIMEORA</h2>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html" class="active">Sign Up</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</div>
+
+<!-- SIGNUP FORM -->
+<div class="form-box">
+  <h2>Sign Up</h2>
+  <input id="name" type="text" placeholder="Name">
+  <input id="email" type="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="signup()">Register</button>
+</div>
+
+<script>
+function signup() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("pass").value;
+
+  if (!name || !email || !pass) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // Save user to localStorage (simple demo, no real auth)
+  localStorage.setItem("user", JSON.stringify({ name, email, pass }));
+  alert("Signup successful");
+  location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
